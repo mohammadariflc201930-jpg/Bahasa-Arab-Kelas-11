@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Media Interaktif: 'Adad wa Ma'dud (Kelas XI SMA)</title>
+  <!-- Google Fonts untuk Teks Latin & Teks Arab yang Jelas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 24px 20px;
+      border-radius: 16px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      font-size: 1.45rem;
+      line-height: 2;
+      color: #0f172a;
+    }
+
+    .arabic-title {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Navigasi Tab */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+
+    .rule-box {
+      background: #f0fdfa;
+      border-right: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .example-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .example-item {
+      background: white;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .example-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 2px;
+    }
+
+    /* Tautan Google Dokumen */
+    .doc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-doc {
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn-doc:hover {
+      background: #1d4ed8;
+    }
+
+    /* Form & Kuis */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .question-item {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 540px) {
+      .options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .option-label input {
+      margin-right: 10px;
+      accent-color: var(--primary);
+      transform: scale(1.2);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #result-box {
+      text-align: center;
+      padding: 20px;
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="arabic-title">الْعَدَدُ وَالْمَعْدُوْدُ</span>
+    <h1>Media Pembelajaran Bahasa Arab Kelas XI</h1>
+    <p>Capaian Pembelajaran: Memahami Konsep Perhitungan dalam Bahasa Arab</p>
+  </header>
+
+  <!-- Navigasi -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('materi', this)">📖 Ringkasan Materi</button>
+    <button class="tab-btn" onclick="switchTab('kuis', this)">✍️ Latihan Interaktif</button>
+  </div>
+
+  <!-- TAB 1: MATERI -->
+  <section id="tab-materi">
+    <div class="card">
+      <h2>1. Bilangan 1 dan 2 (الْعَدَدُ ١ - ٢)</h2>
+      <div class="rule-box">
+        <strong>Kaidah:</strong> Bilangan (<em>‘Adad</em>) selalu <strong>sesuai</strong> jenisnya (<em>Mudzakkar/Muannats</em>) dengan benda yang dihitung (<em>Ma’dud</em>), dan posisinya berada di belakang benda (sebagai sifat/na'at).
+      </div>
+      <div class="example-grid">
+        <div class="example-item">
+          <div class="arabic">قَلَمٌ وَاحِدٌ</div>
+          <small>1 buah pena (Mudzakkar + Mudzakkar)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">مَجَلَّةٌ وَاحِدَةٌ</div>
+          <small>1 buah majalah (Muannats + Muannats)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">كِتَابَانِ اثْنَانِ</div>
+          <small>2 buah buku (Mudzakkar + Mudzakkar)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">سَبُّوْرَتَانِ اثْنَتَانِ</div>
+          <small>2 buah papan tulis (Muannats + Muannats)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Bilangan 3 sampai 10 (الْعَدَدُ ٣ - ١٠)</h2>
+      <div class="rule-box">
+        <strong>Kaidah:</strong> Bilangan (<em>‘Adad</em>) selalu <strong>berlawanan jenis</strong> dengan <em>Ma’dud</em>-nya. Bentuk <em>Ma’dud</em> harus <strong>jamak majrur</strong> (kasrah).
+      </div>
+      <div class="example-grid">
+        <div class="example-item">
+          <div class="arabic">ثَلَاثَةُ طُلَّابٍ</div>
+          <small>3 siswa lk (Muannats + Jamak Mudzakkar)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">ثَلَاثُ طَالِبَاتٍ</div>
+          <small>3 siswi pr (Mudzakkar + Jamak Muannats)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">خَمْسَةُ أَقْلَامٍ</div>
+          <small>5 pena (Muannats + Jamak Mudzakkar)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">عَشْرُ حَقَائِبَ</div>
+          <small>10 tas (Mudzakkar + Jamak Muannats)</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Bilangan 11 dan 12 (الْعَدَدُ ١١ - ١٢)</h2>
+      <div class="rule-box">
+        <strong>Kaidah:</strong> Kedua bagian bilangan <strong>sesuai jenis</strong> dengan <em>Ma’dud</em>-nya. Bentuk <em>Ma’dud</em> adalah <strong>mufrad manshub</strong> (fathah tanwin).
+      </div>
+      <div class="example-grid">
+        <div class="example-item">
+          <div class="arabic">أَحَدَ عَشَرَ كَوْكَبًا</div>
+          <small>11 bintang (Mudzakkar semua)</small>
+        </div>
+        <div class="example-item">
+          <div class="arabic">إِحْدَى عَشْرَةَ سَيَّارَةً</div>
+          <small>11 mobil (Muannats semua)</small>
+        </div>
+      </div>
+
+      <!-- Tautan ke Google Dokumen -->
+      <div class="doc-banner">
+        <div>
+          <strong>📄 Modul Lengkap & LKPD</strong>
+          <p style="font-size: 0.85rem; color: var(--muted);">Baca tabel lengkap bilangan 1–100 dan catatan guru di Google Dokumen.</p>
+        </div>
+        <!-- GANTI LINK DI BAWAH DENGAN LINK GOOGLE DOKUMEN ANDA -->
+        <a href="https://docs.google.com/document/d/GANTI_DENGAN_ID_DOKUMEN_ANDA/edit?usp=sharing" target="_blank" class="btn btn-doc">Buka Google Dokumen ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: KUIS INTERAKTIF -->
+  <section id="tab-kuis" class="hidden">
+    <div class="card">
+      <h2>Identitas Peserta Didik</h2>
+      <div class="form-group">
+        <label for="student-name">Nama Lengkap Siswa</label>
+        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" required />
+      </div>
+      <div class="form-group">
+        <label for="student-class">Kelas</label>
+        <select id="student-class">
+          <option value="XI IPA 1">XI IPA 1</option>
+          <option value="XI IPA 2">XI IPA 2</option>
+          <option value="XI IPS 1">XI IPS 1</option>
+          <option value="XI IPS 2">XI IPS 2</option>
+          <option value="XI Agama">XI Agama</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Soal Evaluasi (Pilih Jawaban yang Tepat)</h2>
+      <div id="quiz-container"></div>
+      <button class="btn btn-primary" onclick="submitQuiz()">Kirim Jawaban & Simpan ke Spreadsheet</button>
+
+      <div id="result-box" class="hidden">
+        <p>Nilai Evaluasi Anda:</p>
+        <div class="score-big" id="score-display">0</div>
+        <p id="feedback-text"></p>
+        <p class="status-msg" id="sync-status">Menyimpan nilai ke Google Spreadsheet...</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // =========================================================================
+  // KONFIGURASI TAUTAN GOOGLE SPREADSHEET (APPS SCRIPT WEB APP URL)
+  // Tempelkan URL Web App dari Google Apps Script Anda pada variabel di bawah:
+  // =========================================================================
+  const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_URL_APPS_SCRIPT_ANDA/exec";
+
+  // Bank Soal Interaktif
+  const questions = [
+    {
+      q: "1. Terjemahan yang tepat untuk '4 buah buku' (كِتَابٌ = mudzakkar) adalah...",
+      options: [
+        "أَرْبَعَةُ كُتُبٍ",
+        "أَرْبَعُ كُتُبٍ",
+        "أَرْبَعَةُ كِتَابٍ",
+        "أَرْبَعُ كِتَابًا"
+      ],
+      answer: 0
+    },
+    {
+      q: "2. Lengkapilah kalimat berikut: فِي الْفَصْلِ ... طَالِبَاتٍ (Di kelas ada 7 siswi)",
+      options: [
+        "سَبْعَةُ",
+        "سَبْعُ",
+        "سَبْعَةً",
+        "سَبْعًا"
+      ],
+      answer: 1
+    },
+    {
+      q: "3. Bentuk yang benar untuk bilangan '11 orang siswa laki-laki' adalah...",
+      options: [
+        "إِحْدَى عَشْرَةَ طَالِبًا",
+        "أَحَدَ عَشَرَ طُلَّابٍ",
+        "أَحَدَ عَشَرَ طَالِبًا",
+        "أَحَدَ عَشْرَةَ طَالِبًا"
+      ],
+      answer: 2
+    },
+    {
+      q: "4. Manakah susunan 'Adad wa Ma'dud yang BENAR secara kaidah?",
+      options: [
+        "خَمْسُ أَقْلَامٍ",
+        "ثَلَاثَةُ مَجَلَّاتٍ",
+        "عَشَرَةُ طُلَّابٍ",
+        "سِتَّةُ سَيَّارَاتٍ"
+      ],
+      answer: 2
+    },
+    {
+      q: "5. Terjemahan dari '12 buah apel' (تُفَّاحَةً = muannats) adalah...",
+      options: [
+        "اِثْنَا عَشَرَ تُفَّاحَةً",
+        "اِثْنَتَا عَشْرَةَ تُفَّاحَةً",
+        "اِثْنَتَا عَشَرَ تُفَّاحَةً",
+        "اِثْنَا عَشْرَةَ تُفَّاحَةٍ"
+      ],
+      answer: 1
+    }
+  ];
+
+  // Render Soal ke Halaman
+  const quizContainer = document.getElementById("quiz-container");
+  questions.forEach((item, index) => {
+    const qDiv = document.createElement("div");
+    qDiv.className = "question-item";
+    let optionsHTML = "";
+    item.options.forEach((opt, optIdx) => {
+      optionsHTML += `
+        <label class="option-label">
+          <input type="radio" name="q${index}" value="${optIdx}">
+          <span class="arabic">${opt}</span>
+        </label>
+      `;
+    });
+    qDiv.innerHTML = `
+      <div class="question-text">${item.q}</div>
+      <div class="options">${optionsHTML}</div>
+    `;
+    quizContainer.appendChild(qDiv);
+  });
+
+  // Fungsi Pindah Tab
+  function switchTab(tabName, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.getElementById("tab-materi").classList.add("hidden");
+    document.getElementById("tab-kuis").classList.add("hidden");
+    document.getElementById("tab-" + tabName).classList.remove("hidden");
+  }
+
+  // Fungsi Hitung Nilai & Kirim ke Google Spreadsheet
+  function submitQuiz() {
+    const name = document.getElementById("student-name").value.trim();
+    const studentClass = document.getElementById("student-class").value;
+
+    if (!name) {
+      alert("Silakan isi Nama Lengkap terlebih dahulu sebelum mengirim jawaban!");
+      document.getElementById("student-name").focus();
+      return;
+    }
+
+    let correctCount = 0;
+    for (let i = 0; i < questions.length; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if (!selected) {
+        alert(`Soal nomor ${i + 1} belum dijawab!`);
+        return;
+      }
+      if (parseInt(selected.value) === questions[i].answer) {
+        correctCount++;
+      }
+    }
+
+    const finalScore = Math.round((correctCount / questions.length) * 100);
+    const resultBox = document.getElementById("result-box");
+    const scoreDisplay = document.getElementById("score-display");
+    const feedbackText = document.getElementById("feedback-text");
+    const syncStatus = document.getElementById("sync-status");
+
+    resultBox.classList.remove("hidden");
+    scoreDisplay.textContent = finalScore;
+    feedbackText.textContent = `Benar ${correctCount} dari ${questions.length} soal.`;
+
+    // Kirim data ke Google Spreadsheet
+    if (GOOGLE_SHEET_WEBAPP_URL.includes("GANTI_DENGAN_URL")) {
+      syncStatus.style.color = "#d97706";
+      syncStatus.textContent = "⚠️ Mode Pratinjau: URL Google Spreadsheet belum ditautkan oleh guru.";
+      return;
+    }
+
+    syncStatus.style.color = "#0f766e";
+    syncStatus.textContent = "⏳ Mengirim nilai ke Google Spreadsheet...";
+
+    const payload = {
+      nama: name,
+      kelas: studentClass,
+      skor: finalScore,
+      benar: `${correctCount}/${questions.length}`
+    };
+
+    fetch(GOOGLE_SHEET_WEBAPP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      syncStatus.style.color = "#16a34a";
+      syncStatus.textContent = "✅ Berhasil! Nilai Anda telah tercatat di Google Spreadsheet guru.";
+    })
+    .catch(() => {
+      syncStatus.style.color = "#dc2626";
+      syncStatus.textContent = "❌ Gagal mengirim data. Periksa koneksi internet Anda.";
+    });
+  }
+</script>
+
+</body>
+</html>
